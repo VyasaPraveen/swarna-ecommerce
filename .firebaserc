@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "jewellery-ecommerce-15913"
+  },
+  "targets": {
+    "jewellery-ecommerce-15913": {
+      "hosting": {
+        "main": [
+          "jewellery-ecommerce-15913"
+        ],
+        "estimate": [
+          "swarna-estimate"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

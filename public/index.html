@@ -1,0 +1,1503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SWARNA — Live Gold &amp; Silver Jewellery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="SWARNA — a live weight-based jewellery storefront. Set today's gold and silver rate and the whole catalogue reprices instantly, to the gram." />
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f6f1e8;
+    --ink: #241c15;
+    --muted: #6e6155;
+    --faint: #9a8d7e;
+    --line: #e7dfd3;
+    --line-2: #efe8dc;
+    --gold: #b98a2e;
+    --gold-ink: #8c5e1f;
+    --up: #2f8f63;
+    --down: #c0564b;
+    --gold-a: #f0d793;
+    --gold-b: #c9962f;
+    --gold-c: #9a6b1e;
+    --silver-a: #f1f3f5;
+    --silver-b: #c3cad1;
+    --silver-c: #8a939c;
+    --shadow:
+      0 1px 2px rgba(60, 42, 20, 0.05), 0 8px 28px -12px rgba(60, 42, 20, 0.14);
+    --shadow-lg:
+      0 2px 6px rgba(60, 42, 20, 0.08), 0 24px 60px -22px rgba(60, 42, 20, 0.3);
+    --radius: 16px;
+    --serif:
+      Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --sans:
+      system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17120d;
+      --surface: #201810;
+      --surface-2: #261d13;
+      --ink: #f3eadb;
+      --muted: #b7a891;
+      --faint: #8a7c68;
+      --line: #33281c;
+      --line-2: #2b2117;
+      --gold: #e5b85c;
+      --gold-ink: #f0ce86;
+      --up: #4fb585;
+      --down: #db6e62;
+      --shadow:
+        0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+      --shadow-lg:
+        0 2px 6px rgba(0, 0, 0, 0.5), 0 30px 70px -24px rgba(0, 0, 0, 0.8);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f6f1e8;
+    --ink: #241c15;
+    --muted: #6e6155;
+    --faint: #9a8d7e;
+    --line: #e7dfd3;
+    --line-2: #efe8dc;
+    --gold: #b98a2e;
+    --gold-ink: #8c5e1f;
+    --up: #2f8f63;
+    --down: #c0564b;
+    --shadow:
+      0 1px 2px rgba(60, 42, 20, 0.05), 0 8px 28px -12px rgba(60, 42, 20, 0.14);
+    --shadow-lg:
+      0 2px 6px rgba(60, 42, 20, 0.08), 0 24px 60px -22px rgba(60, 42, 20, 0.3);
+  }
+  :root[data-theme="dark"] {
+    --bg: #17120d;
+    --surface: #201810;
+    --surface-2: #261d13;
+    --ink: #f3eadb;
+    --muted: #b7a891;
+    --faint: #8a7c68;
+    --line: #33281c;
+    --line-2: #2b2117;
+    --gold: #e5b85c;
+    --gold-ink: #f0ce86;
+    --up: #4fb585;
+    --down: #db6e62;
+    --shadow:
+      0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg:
+      0 2px 6px rgba(0, 0, 0, 0.5), 0 30px 70px -24px rgba(0, 0, 0, 0.8);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* ---------- Top bar ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 64px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .brand .mark {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+  .brand .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    transform: translateY(-3px);
+  }
+  .brand .sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .bar .spacer {
+    flex: 1;
+  }
+
+  .ticker {
+    display: flex;
+    gap: 8px;
+  }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .chip .k {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chip .v {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .chip .arw {
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .arw.u {
+    color: var(--up);
+  }
+  .arw.d {
+    color: var(--down);
+  }
+  @media (max-width: 720px) {
+    .ticker {
+      display: none;
+    }
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ---------- Hero / Rate board ---------- */
+  .hero {
+    padding: 44px 0 14px;
+  }
+  .hero-head {
+    max-width: 640px;
+    margin-bottom: 26px;
+  }
+  .hero-head h1 {
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.08;
+    margin: 12px 0 12px;
+  }
+  .hero-head p {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  .board {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .board-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line-2);
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  }
+  .live {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--up);
+    position: relative;
+  }
+  .pulse::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid var(--up);
+    animation: ring 1.8s ease-out infinite;
+  }
+  @keyframes ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+  .updated {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .board-top .spacer {
+    flex: 1;
+  }
+
+  .grid-rates {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1fr;
+    gap: 0;
+  }
+  @media (max-width: 780px) {
+    .grid-rates {
+      grid-template-columns: 1fr;
+    }
+  }
+  .rate-cell {
+    padding: 22px;
+    border-right: 1px solid var(--line-2);
+  }
+  .rate-cell:last-child {
+    border-right: none;
+  }
+  @media (max-width: 780px) {
+    .rate-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--line-2);
+    }
+  }
+  .rate-cell .label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .rate-cell .label .swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  }
+  .sw-gold {
+    background: linear-gradient(
+      135deg,
+      var(--gold-a),
+      var(--gold-b) 55%,
+      var(--gold-c)
+    );
+  }
+  .sw-silver {
+    background: linear-gradient(
+      135deg,
+      var(--silver-a),
+      var(--silver-b) 55%,
+      var(--silver-c)
+    );
+  }
+  .rate-cell .label .t {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .rate-cell .label .t small {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .stepper {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .stepper button {
+    width: 44px;
+    border: none;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .stepper button:hover {
+    background: var(--line-2);
+  }
+  .stepper .field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 6px;
+  }
+  .stepper .field .cur {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .stepper input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    padding: 12px 0;
+  }
+  .stepper input:focus {
+    outline: none;
+  }
+  .derived {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .derived div {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .derived b {
+    display: block;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  .rate-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--gold-c);
+    background: linear-gradient(180deg, var(--gold-a), var(--gold-b));
+    color: #3b280c;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.03);
+  }
+  .btn-primary svg {
+    width: 16px;
+    height: 16px;
+  }
+  .btn-primary.loading {
+    pointer-events: none;
+    opacity: 0.75;
+  }
+  .btn-primary.loading svg {
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .switch {
+    --w: 40px;
+    position: relative;
+    width: var(--w);
+    height: 22px;
+    flex: none;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+  .switch .track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--line);
+    transition: background 0.2s;
+  }
+  .switch .knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+  }
+  .switch input:checked ~ .track {
+    background: var(--gold);
+  }
+  .switch input:checked ~ .knob {
+    transform: translateX(18px);
+  }
+
+  /* ---------- Collections ---------- */
+  main {
+    padding: 34px 0 20px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 30px 0 18px;
+  }
+  .section-head h2 {
+    font-size: 26px;
+  }
+  .section-head .note {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .plate {
+    position: relative;
+    height: 132px;
+    display: grid;
+    place-items: center;
+  }
+  .plate.gold {
+    background: radial-gradient(
+      120% 130% at 30% 20%,
+      var(--gold-a),
+      var(--gold-b) 55%,
+      var(--gold-c)
+    );
+  }
+  .plate.silver {
+    background: radial-gradient(
+      120% 130% at 30% 20%,
+      var(--silver-a),
+      var(--silver-b) 55%,
+      var(--silver-c)
+    );
+  }
+  .plate .motif {
+    width: 56px;
+    height: 56px;
+    color: rgba(40, 26, 8, 0.42);
+  }
+  .plate.silver .motif {
+    color: rgba(30, 36, 44, 0.4);
+  }
+  .hallmark {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(2px);
+  }
+  .hallmark span {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 600;
+    color: #3b280c;
+    letter-spacing: 0.02em;
+  }
+  .plate.silver .hallmark span {
+    color: #243038;
+  }
+
+  .card-body {
+    padding: 16px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .card-body h3 {
+    font-size: 17.5px;
+    line-height: 1.25;
+  }
+  .specs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .spec {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--line-2);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .spec b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .breakdown {
+    border-top: 1px dashed var(--line);
+    padding-top: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .brow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .brow .num {
+    color: var(--ink);
+  }
+  .total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .total-row .lbl {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .total {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.25s;
+  }
+  .total.flash {
+    animation: flash 1s ease;
+  }
+  @keyframes flash {
+    0% {
+      color: var(--gold);
+    }
+    40% {
+      color: var(--gold);
+    }
+    100% {
+      color: var(--ink);
+    }
+  }
+
+  .card-foot {
+    display: flex;
+    gap: 9px;
+    margin-top: 2px;
+  }
+  .btn-ghost {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold-ink);
+  }
+
+  /* ---------- Explainer ---------- */
+  .explain {
+    margin: 46px 0 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+  }
+  .explain h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .explain > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 22px;
+    max-width: 60ch;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 780px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+  .step .n {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .step h4 {
+    font-size: 15px;
+    margin: 6px 0 6px;
+    font-family: var(--serif);
+    font-weight: 600;
+  }
+  .step p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  footer {
+    padding: 28px 0 46px;
+    color: var(--faint);
+    font-size: 12.5px;
+    text-align: center;
+  }
+  footer b {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ---------- Toast ---------- */
+  .toast-wrap {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 11px 18px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    animation:
+      toast-in 0.3s ease,
+      toast-out 0.3s ease 2.2s forwards;
+  }
+  .toast .d {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  @keyframes toast-in {
+    from {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+  }
+  @keyframes toast-out {
+    to {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .pulse::after {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="Swarna home">
+      <span class="mark">SWARNA</span><span class="dot"></span>
+      <span class="sub">Gold &amp; Silver</span>
+    </a>
+    <div class="spacer"></div>
+    <div class="ticker" id="ticker"></div>
+    <button
+      class="icon-btn"
+      id="themeBtn"
+      aria-label="Switch theme"
+      title="Switch theme"
+    >
+      <svg
+        id="themeIcon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      ></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head">
+      <span class="eyebrow">Live weight-based pricing</span>
+      <h1>Every piece, priced by today's gold &amp; silver rate.</h1>
+      <p>
+        Set today's rate once — or pull it live from the bullion market — and
+        every product below reprices to the exact gram, instantly. No manual
+        re-tagging, ever.
+      </p>
+    </div>
+
+    <div class="board" aria-label="Today's rate board">
+      <div class="board-top">
+        <span class="live"><span class="pulse"></span> Live bullion feed</span>
+        <span class="updated" id="updated">Updated just now</span>
+        <div class="spacer"></div>
+        <div class="toggle-row">
+          <label class="switch">
+            <input
+              type="checkbox"
+              id="autoLive"
+              aria-label="Simulate live market"
+            />
+            <span class="track"></span><span class="knob"></span>
+          </label>
+          Simulate live market
+        </div>
+      </div>
+
+      <div class="grid-rates">
+        <div class="rate-cell">
+          <div class="label">
+            <span class="swatch sw-gold"></span>
+            <span class="t">Gold — 24K<small>Pure, per gram (₹)</small></span>
+          </div>
+          <div class="stepper">
+            <button
+              type="button"
+              data-metal="gold"
+              data-step="-50"
+              aria-label="Decrease gold rate"
+            >
+              −
+            </button>
+            <div class="field">
+              <span class="cur">₹</span
+              ><input
+                id="goldInput"
+                class="num"
+                inputmode="numeric"
+                value="8100"
+              />
+            </div>
+            <button
+              type="button"
+              data-metal="gold"
+              data-step="50"
+              aria-label="Increase gold rate"
+            >
+              +
+            </button>
+          </div>
+          <div class="derived">
+            <div>22K <b class="num" id="g22">—</b></div>
+            <div>18K <b class="num" id="g18">—</b></div>
+          </div>
+        </div>
+
+        <div class="rate-cell">
+          <div class="label">
+            <span class="swatch sw-silver"></span>
+            <span class="t">Silver — 999<small>Fine, per gram (₹)</small></span>
+          </div>
+          <div class="stepper">
+            <button
+              type="button"
+              data-metal="silver"
+              data-step="-1"
+              aria-label="Decrease silver rate"
+            >
+              −
+            </button>
+            <div class="field">
+              <span class="cur">₹</span
+              ><input
+                id="silverInput"
+                class="num"
+                inputmode="numeric"
+                value="99"
+              />
+            </div>
+            <button
+              type="button"
+              data-metal="silver"
+              data-step="1"
+              aria-label="Increase silver rate"
+            >
+              +
+            </button>
+          </div>
+          <div class="derived">
+            <div>925 <b class="num" id="s925">—</b></div>
+            <div>per 10g <b class="num" id="s10">—</b></div>
+          </div>
+        </div>
+
+        <div class="rate-cell rate-actions">
+          <button class="btn-primary" id="fetchBtn" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <path d="M21 3v6h-6" />
+            </svg>
+            Fetch live rates
+          </button>
+          <span class="updated"
+            >Rates apply to the whole store the moment they change.</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">22K &amp; 18K</span>
+      <h2>Gold Collection</h2>
+    </div>
+    <span class="note">Making charges shown per gram</span>
+  </div>
+  <div class="grid" id="goldGrid"></div>
+
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">999 &amp; 925</span>
+      <h2>Silver Collection</h2>
+    </div>
+    <span class="note">Includes 3% GST in every total</span>
+  </div>
+  <div class="grid" id="silverGrid"></div>
+
+  <section class="explain">
+    <span class="eyebrow">For the store owner</span>
+    <h2>How the live pricing works</h2>
+    <p>
+      You never edit product prices by hand. You control one thing — today's
+      metal rate — and the store does the arithmetic for the entire catalogue.
+    </p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">Rate</div>
+        <h4>Set or auto-fetch the rate</h4>
+        <p>
+          Type today's gold and silver rate, or connect a bullion API so it
+          refreshes on its own every few minutes.
+        </p>
+      </div>
+      <div class="step">
+        <div class="n">Formula</div>
+        <h4>Weight × purity + making + GST</h4>
+        <p>
+          Each product stores only its weight, purity and making charge. The
+          price is calculated live — always accurate to the gram.
+        </p>
+      </div>
+      <div class="step">
+        <div class="n">Live</div>
+        <h4>Whole store updates at once</h4>
+        <p>
+          Change the rate and every necklace, bangle and coin reprices instantly
+          — on the website and in the shop, together.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <b>SWARNA</b> — demo storefront · Prices = metal value + making charges + 3%
+  GST · Rates shown are illustrative for demonstration.
+</footer>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+  (function () {
+    "use strict";
+
+    // ---------- Product catalogue (weight in grams, making ₹/gram) ----------
+    var PRODUCTS = [
+      {
+        id: 1,
+        metal: "gold",
+        karat: 22,
+        name: "Lakshmi Temple Necklace",
+        weight: 45.5,
+        making: 650,
+        icon: "necklace",
+      },
+      {
+        id: 2,
+        metal: "gold",
+        karat: 22,
+        name: "Antique Jhumka Earrings",
+        weight: 12.8,
+        making: 560,
+        icon: "earring",
+      },
+      {
+        id: 3,
+        metal: "gold",
+        karat: 22,
+        name: "Classic Bangles (pair)",
+        weight: 28.4,
+        making: 480,
+        icon: "bangle",
+      },
+      {
+        id: 4,
+        metal: "gold",
+        karat: 18,
+        name: "Diamond-cut Chain",
+        weight: 8.6,
+        making: 720,
+        icon: "chain",
+      },
+      {
+        id: 5,
+        metal: "gold",
+        karat: 22,
+        name: "Men's Signet Kada",
+        weight: 22.0,
+        making: 430,
+        icon: "ring",
+      },
+      {
+        id: 6,
+        metal: "gold",
+        karat: 22,
+        name: "Ganesha Gold Coin (10g)",
+        weight: 10.0,
+        making: 180,
+        icon: "coin",
+      },
+      {
+        id: 7,
+        metal: "silver",
+        karat: 999,
+        name: "Pooja Thali Set",
+        weight: 320,
+        making: 38,
+        icon: "thali",
+      },
+      {
+        id: 8,
+        metal: "silver",
+        karat: 925,
+        name: "Payal Anklets (pair)",
+        weight: 48,
+        making: 60,
+        icon: "anklet",
+      },
+      {
+        id: 9,
+        metal: "silver",
+        karat: 999,
+        name: "Brass-lined Diya Set",
+        weight: 145,
+        making: 42,
+        icon: "diya",
+      },
+      {
+        id: 10,
+        metal: "silver",
+        karat: 925,
+        name: "Oxidised Toe Rings",
+        weight: 9,
+        making: 85,
+        icon: "ring",
+      },
+    ];
+
+    var ICONS = {
+      necklace:
+        '<path d="M4 4c0 7 3.5 11 8 11s8-4 8-11" /><circle cx="12" cy="18.5" r="2.4"/>',
+      earring:
+        '<circle cx="8" cy="7" r="2"/><path d="M8 9v3a4 4 0 0 0 4 4"/><circle cx="16" cy="7" r="2"/><path d="M16 9v3a4 4 0 0 1-2 3.5"/>',
+      bangle:
+        '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',
+      chain:
+        '<circle cx="6" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="18" cy="12" r="3"/>',
+      ring: '<circle cx="12" cy="14" r="6"/><path d="M9 8.5 12 3l3 5.5"/>',
+      coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><path d="M12 9.5v5M9.8 12h4.4"/>',
+      thali:
+        '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+      anklet:
+        '<path d="M3 8c0 6 4 10 9 10s9-4 9-10"/><circle cx="7" cy="14" r="1.1"/><circle cx="12" cy="16" r="1.1"/><circle cx="17" cy="14" r="1.1"/>',
+      diya: '<path d="M4 13c2 3 5 4.5 8 4.5s6-1.5 8-4.5z"/><path d="M20 13H4"/><path d="M12 13V9M12 9c0-2 2-2 2-4 0 2 2 3 0 4-1 .6-2 .3-2 0z"/>',
+    };
+
+    var state = {
+      gold24: 8100,
+      silver999: 99,
+      base: { gold: 8100, silver: 99 },
+    };
+    var refs = {}; // id -> {total, brk}
+    var live = null; // interval handle
+
+    // ---------- helpers ----------
+    function inr(n, dec) {
+      var v = dec ? Math.round(n * 100) / 100 : Math.round(n);
+      return (
+        "₹" +
+        v.toLocaleString(
+          "en-IN",
+          dec ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {},
+        )
+      );
+    }
+    function purityRate(p) {
+      if (p.metal === "gold") return state.gold24 * (p.karat / 24);
+      return state.silver999 * (p.karat / 999);
+    }
+    function price(p) {
+      var metal = purityRate(p) * p.weight;
+      var making = p.making * p.weight;
+      var sub = metal + making;
+      var gst = sub * 0.03;
+      return { metal: metal, making: making, gst: gst, total: sub + gst };
+    }
+
+    // ---------- build cards ----------
+    function makeCard(p) {
+      var karatLabel = p.metal === "gold" ? p.karat + "K" : p.karat;
+      var card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML =
+        '<div class="plate ' +
+        p.metal +
+        '">' +
+        '<div class="hallmark"><span>' +
+        karatLabel +
+        "</span></div>" +
+        '<svg class="motif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+        ICONS[p.icon] +
+        "</svg>" +
+        "</div>" +
+        '<div class="card-body">' +
+        "<h3>" +
+        p.name +
+        "</h3>" +
+        '<div class="specs">' +
+        '<span class="spec">Weight <b class="num">' +
+        p.weight +
+        " g</b></span>" +
+        '<span class="spec">Purity <b>' +
+        karatLabel +
+        "</b></span>" +
+        '<span class="spec">Making <b class="num">₹' +
+        p.making +
+        "/g</b></span>" +
+        "</div>" +
+        '<div class="breakdown">' +
+        '<div class="brow"><span>Metal value</span><span class="num" data-k="metal">—</span></div>' +
+        '<div class="brow"><span>Making charges</span><span class="num" data-k="making">—</span></div>' +
+        '<div class="brow"><span>GST (3%)</span><span class="num" data-k="gst">—</span></div>' +
+        "</div>" +
+        '<div class="total-row"><span class="lbl">Total</span><span class="total num" data-k="total">—</span></div>' +
+        '<div class="card-foot"><button class="btn-ghost" type="button" data-add="' +
+        p.name +
+        '">Add to cart</button></div>' +
+        "</div>";
+      refs[p.id] = {
+        total: card.querySelector('[data-k="total"]'),
+        metal: card.querySelector('[data-k="metal"]'),
+        making: card.querySelector('[data-k="making"]'),
+        gst: card.querySelector('[data-k="gst"]'),
+      };
+      return card;
+    }
+
+    function render() {
+      var g = document.getElementById("goldGrid"),
+        s = document.getElementById("silverGrid");
+      PRODUCTS.forEach(function (p) {
+        (p.metal === "gold" ? g : s).appendChild(makeCard(p));
+      });
+    }
+
+    // ---------- update prices ----------
+    function updatePrices(flash) {
+      PRODUCTS.forEach(function (p) {
+        var r = refs[p.id],
+          b = price(p);
+        r.metal.textContent = inr(b.metal);
+        r.making.textContent = inr(b.making);
+        r.gst.textContent = inr(b.gst);
+        var newTotal = inr(b.total);
+        if (
+          flash &&
+          r.total.textContent !== newTotal &&
+          r.total.textContent !== "—"
+        ) {
+          r.total.classList.remove("flash");
+          void r.total.offsetWidth;
+          r.total.classList.add("flash");
+        }
+        r.total.textContent = newTotal;
+      });
+      // derived + ticker
+      document.getElementById("g22").textContent = inr(
+        (state.gold24 * 22) / 24,
+      );
+      document.getElementById("g18").textContent = inr(
+        (state.gold24 * 18) / 24,
+      );
+      document.getElementById("s925").textContent = inr(
+        (state.silver999 * 925) / 999,
+        true,
+      );
+      document.getElementById("s10").textContent = inr(state.silver999 * 10);
+      updateTicker();
+    }
+
+    var prev = { gold: state.gold24, silver: state.silver999 };
+    function updateTicker() {
+      var gDir =
+        state.gold24 > prev.gold ? "u" : state.gold24 < prev.gold ? "d" : "";
+      var sDir =
+        state.silver999 > prev.silver
+          ? "u"
+          : state.silver999 < prev.silver
+            ? "d"
+            : "";
+      document.getElementById("ticker").innerHTML =
+        chip("Gold 22K", inr((state.gold24 * 22) / 24) + "/g", gDir) +
+        chip("Silver 999", inr(state.silver999) + "/g", sDir);
+      prev.gold = state.gold24;
+      prev.silver = state.silver999;
+    }
+    function chip(k, v, dir) {
+      var a = dir
+        ? '<span class="arw ' +
+          dir +
+          '">' +
+          (dir === "u" ? "▲" : "▼") +
+          "</span>"
+        : "";
+      return (
+        '<div class="chip"><span class="k">' +
+        k +
+        '</span><span class="v num">' +
+        v +
+        "</span>" +
+        a +
+        "</div>"
+      );
+    }
+
+    function stamp(txt) {
+      document.getElementById("updated").textContent = txt;
+    }
+
+    // ---------- interactions ----------
+    var goldInput = document.getElementById("goldInput"),
+      silverInput = document.getElementById("silverInput");
+
+    function commit(flash) {
+      var g = parseInt(goldInput.value.replace(/[^0-9]/g, ""), 10);
+      var s = parseInt(silverInput.value.replace(/[^0-9]/g, ""), 10);
+      state.gold24 = isNaN(g) || g < 1 ? state.gold24 : g;
+      state.silver999 = isNaN(s) || s < 1 ? state.silver999 : s;
+      goldInput.value = state.gold24;
+      silverInput.value = state.silver999;
+      updatePrices(flash);
+    }
+
+    goldInput.addEventListener("input", function () {
+      commit(true);
+    });
+    silverInput.addEventListener("input", function () {
+      commit(true);
+    });
+    goldInput.addEventListener("blur", function () {
+      commit(false);
+      stamp("Updated just now");
+    });
+    silverInput.addEventListener("blur", function () {
+      commit(false);
+    });
+
+    document.querySelectorAll(".stepper button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var step = parseInt(btn.dataset.step, 10);
+        if (btn.dataset.metal === "gold") {
+          state.gold24 = Math.max(1, state.gold24 + step);
+          goldInput.value = state.gold24;
+        } else {
+          state.silver999 = Math.max(1, state.silver999 + step);
+          silverInput.value = state.silver999;
+        }
+        updatePrices(true);
+        stamp("Updated just now");
+      });
+    });
+
+    // Fetch live rates (simulated bullion API)
+    var fetchBtn = document.getElementById("fetchBtn");
+    fetchBtn.addEventListener("click", function () {
+      fetchBtn.classList.add("loading");
+      setTimeout(function () {
+        var jg = 1 + (Math.random() - 0.5) * 0.012; // ±0.6%
+        var js = 1 + (Math.random() - 0.5) * 0.016;
+        state.gold24 = Math.round((state.base.gold * jg) / 5) * 5;
+        state.silver999 = Math.round(state.base.silver * js);
+        goldInput.value = state.gold24;
+        silverInput.value = state.silver999;
+        updatePrices(true);
+        fetchBtn.classList.remove("loading");
+        var t = new Date();
+        stamp(
+          "Updated " +
+            t.toLocaleTimeString("en-IN", {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+            }),
+        );
+        toast("Live rates fetched — store repriced");
+      }, 850);
+    });
+
+    // Simulate live market
+    document
+      .getElementById("autoLive")
+      .addEventListener("change", function (e) {
+        if (e.target.checked) {
+          toast("Live market simulation on");
+          live = setInterval(function () {
+            state.gold24 =
+              Math.round(
+                (state.base.gold * (1 + (Math.random() - 0.5) * 0.01)) / 5,
+              ) * 5;
+            state.silver999 = Math.round(
+              state.base.silver * (1 + (Math.random() - 0.5) * 0.014),
+            );
+            goldInput.value = state.gold24;
+            silverInput.value = state.silver999;
+            updatePrices(true);
+            var t = new Date();
+            stamp(
+              "Live · " +
+                t.toLocaleTimeString("en-IN", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                }),
+            );
+          }, 3200);
+        } else {
+          clearInterval(live);
+          live = null;
+          stamp("Live simulation paused");
+        }
+      });
+
+    // Add to cart (storefront realism)
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-add]");
+      if (b) toast(b.dataset.add + " added to cart");
+    });
+
+    // Toast
+    function toast(msg) {
+      var el = document.createElement("div");
+      el.className = "toast";
+      el.innerHTML = '<span class="d"></span>' + msg;
+      document.getElementById("toasts").appendChild(el);
+      setTimeout(function () {
+        el.remove();
+      }, 2700);
+    }
+
+    // ---------- theme ----------
+    var sun =
+      "M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5 19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5 19 5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z";
+    var moon = "M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z";
+    function currentDark() {
+      var t = document.documentElement.getAttribute("data-theme");
+      if (t) return t === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function paintThemeIcon() {
+      document.getElementById("themeIcon").innerHTML =
+        '<path d="' + (currentDark() ? sun : moon) + '"/>';
+    }
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      document.documentElement.setAttribute(
+        "data-theme",
+        currentDark() ? "light" : "dark",
+      );
+      paintThemeIcon();
+    });
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", paintThemeIcon);
+
+    // ---------- init ----------
+    render();
+    updatePrices(false);
+    paintThemeIcon();
+  })();
+</script>
+
+</body>
+</html>

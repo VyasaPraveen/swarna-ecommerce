@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SWARNA — Project Estimate &amp; Packages</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="SWARNA jewellery e-commerce — build packages, features, eligibility and indicative pricing for a live weight-based gold & silver store." />
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --surface-2: #f6f1e8;
+    --ink: #241c15;
+    --muted: #6e6155;
+    --faint: #9a8d7e;
+    --line: #e7dfd3;
+    --line-2: #efe8dc;
+    --gold: #b98a2e;
+    --gold-ink: #8c5e1f;
+    --up: #2f8f63;
+    --down: #c0564b;
+    --gold-a: #f0d793;
+    --gold-b: #c9962f;
+    --gold-c: #9a6b1e;
+    --shadow: 0 1px 2px rgba(60, 42, 20, 0.05), 0 8px 28px -12px rgba(60, 42, 20, 0.14);
+    --shadow-lg: 0 2px 6px rgba(60, 42, 20, 0.08), 0 24px 60px -22px rgba(60, 42, 20, 0.3);
+    --radius: 16px;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17120d; --surface: #201810; --surface-2: #261d13; --ink: #f3eadb;
+      --muted: #b7a891; --faint: #8a7c68; --line: #33281c; --line-2: #2b2117;
+      --gold: #e5b85c; --gold-ink: #f0ce86; --up: #4fb585; --down: #db6e62;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 10px 30px -12px rgba(0,0,0,0.6);
+      --shadow-lg: 0 2px 6px rgba(0,0,0,0.5), 0 30px 70px -24px rgba(0,0,0,0.8);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #fbf8f3; --surface: #ffffff; --surface-2: #f6f1e8; --ink: #241c15;
+    --muted: #6e6155; --faint: #9a8d7e; --line: #e7dfd3; --line-2: #efe8dc;
+    --gold: #b98a2e; --gold-ink: #8c5e1f; --up: #2f8f63; --down: #c0564b;
+    --shadow: 0 1px 2px rgba(60,42,20,0.05), 0 8px 28px -12px rgba(60,42,20,0.14);
+    --shadow-lg: 0 2px 6px rgba(60,42,20,0.08), 0 24px 60px -22px rgba(60,42,20,0.3);
+  }
+  :root[data-theme="dark"] {
+    --bg: #17120d; --surface: #201810; --surface-2: #261d13; --ink: #f3eadb;
+    --muted: #b7a891; --faint: #8a7c68; --line: #33281c; --line-2: #2b2117;
+    --gold: #e5b85c; --gold-ink: #f0ce86; --up: #4fb585; --down: #db6e62;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 10px 30px -12px rgba(0,0,0,0.6);
+    --shadow-lg: 0 2px 6px rgba(0,0,0,0.5), 0 30px 70px -24px rgba(0,0,0,0.8);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3, h4 {
+    font-family: var(--serif); font-weight: 600; margin: 0;
+    letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .eyebrow {
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+  }
+  button { font-family: inherit; cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: inherit; }
+  .brand .mark { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: 0.14em; }
+  .brand .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); transform: translateY(-3px); }
+  .brand .sub { font-size: 11px; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; }
+  .bar .spacer { flex: 1; }
+  .toplink {
+    font-size: 13px; font-weight: 600; text-decoration: none; color: var(--muted);
+    border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; background: var(--surface);
+  }
+  .toplink:hover { color: var(--gold-ink); border-color: var(--gold); }
+  .icon-btn {
+    width: 40px; height: 40px; display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+    color: var(--ink); box-shadow: var(--shadow);
+  }
+  .icon-btn svg { width: 18px; height: 18px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 48px 0 8px; }
+  .hero-head { max-width: 680px; }
+  .hero-head h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; margin: 12px 0 14px; }
+  .hero-head p { color: var(--muted); font-size: 16px; margin: 0; max-width: 58ch; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--line); padding: 8px 13px;
+    border-radius: 999px; box-shadow: var(--shadow);
+  }
+  .pill b { color: var(--ink); font-weight: 600; }
+  .pill .d { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+  /* ---------- Package cards ---------- */
+  main { padding: 20px 0 20px; }
+  .section-head { margin: 40px 0 18px; }
+  .section-head h2 { font-size: 26px; }
+  .section-head p { color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
+
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 920px) { .packs { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }
+
+  .pack {
+    position: relative; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 22px 24px;
+    display: flex; flex-direction: column; gap: 16px;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .pack:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .pack.featured {
+    border-color: var(--gold); box-shadow: var(--shadow-lg);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gold-a) 14%, var(--surface)), var(--surface) 42%);
+  }
+  .ribbon {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(180deg, var(--gold-a), var(--gold-b));
+    color: #3b280c; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--gold-c); white-space: nowrap;
+  }
+  .pack .tier { display: flex; align-items: center; gap: 10px; }
+  .pack .tier .tname { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+  .pack .tag {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); background: var(--surface-2); border: 1px solid var(--line-2);
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .pack .blurb { font-size: 13px; color: var(--muted); margin: 0; min-height: 40px; }
+
+  .price-row { display: flex; align-items: baseline; gap: 8px; border-top: 1px solid var(--line-2); padding-top: 16px; }
+  .price { font-family: var(--serif); font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .price small { font-size: 14px; color: var(--muted); font-family: var(--sans); font-weight: 500; }
+  .timeline { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+  .timeline svg { width: 14px; height: 14px; stroke: var(--gold); }
+
+  .feat-title, .elig-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--faint); margin-top: 4px;
+  }
+  .feats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .feats li { display: flex; gap: 10px; font-size: 13.5px; color: var(--ink); align-items: flex-start; }
+  .feats li svg { width: 16px; height: 16px; flex: none; margin-top: 2px; stroke: var(--up); }
+  .feats li.muted { color: var(--faint); }
+  .feats li.muted svg { stroke: var(--faint); }
+
+  .elig {
+    background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 12px;
+    padding: 13px 14px; font-size: 12.5px; color: var(--muted);
+  }
+  .elig b { color: var(--ink); font-weight: 600; }
+
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 16px; border-radius: 12px; font-weight: 600; font-size: 14px;
+    text-decoration: none; margin-top: auto;
+  }
+  .cta.solid {
+    border: 1px solid var(--gold-c); background: linear-gradient(180deg, var(--gold-a), var(--gold-b)); color: #3b280c;
+    box-shadow: var(--shadow);
+  }
+  .cta.solid:hover { filter: brightness(1.03); }
+  .cta.outline { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .cta.outline:hover { border-color: var(--gold); color: var(--gold-ink); }
+
+  /* ---------- Comparison matrix ---------- */
+  .matrix-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
+  table.matrix { width: 100%; border-collapse: collapse; min-width: 620px; }
+  table.matrix th, table.matrix td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line-2); font-size: 13.5px; }
+  table.matrix thead th {
+    font-family: var(--serif); font-size: 15px; font-weight: 600;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface)); position: sticky; top: 0;
+  }
+  table.matrix thead th.center, table.matrix td.center { text-align: center; }
+  table.matrix tbody tr:last-child td { border-bottom: none; }
+  table.matrix td.feat { color: var(--muted); }
+  table.matrix .yes { color: var(--up); font-weight: 700; }
+  table.matrix .no { color: var(--faint); }
+  table.matrix .val { font-weight: 600; color: var(--ink); }
+  table.matrix .colhi { background: color-mix(in srgb, var(--gold-a) 10%, transparent); }
+
+  /* ---------- Included / notes ---------- */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 780px) { .cols { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 24px;
+  }
+  .panel h3 { font-size: 18px; margin-bottom: 12px; }
+  .panel ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .panel ul li { display: flex; gap: 10px; font-size: 13.5px; color: var(--muted); align-items: flex-start; }
+  .panel ul li svg { width: 16px; height: 16px; flex: none; margin-top: 2px; stroke: var(--gold); }
+  .panel ul li b { color: var(--ink); font-weight: 600; }
+
+  .note {
+    margin-top: 18px; font-size: 12.5px; color: var(--faint); background: var(--surface-2);
+    border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+
+  footer { padding: 30px 0 46px; color: var(--faint); font-size: 12.5px; text-align: center; }
+  footer b { color: var(--muted); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="Swarna home">
+      <span class="mark">SWARNA</span><span class="dot"></span>
+      <span class="sub">Project Estimate</span>
+    </a>
+    <div class="spacer"></div>
+    <a class="toplink" href="https://jewellery-ecommerce-15913.web.app" target="_blank" rel="noopener">View live demo &rarr;</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head">
+      <span class="eyebrow">Build packages &amp; estimate</span>
+      <h1>Three ways to launch your live-priced jewellery store.</h1>
+      <p>
+        Every package builds on the live weight-based pricing you saw in the demo —
+        gold &amp; silver priced to the exact gram. Choose the scope that fits where
+        your business is today. You can always upgrade later.
+      </p>
+      <div class="meta-row">
+        <span class="pill"><span class="d"></span> Prepared for <b>Client review</b></span>
+        <span class="pill">Currency <b>INR (₹)</b></span>
+        <span class="pill">Estimate validity <b>30 days</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="section-head">
+    <span class="eyebrow">Packages</span>
+    <h2>Pick your package</h2>
+    <p>One-time build cost. Timeline is from project kick-off after content &amp; brand assets are shared.</p>
+  </div>
+
+  <div class="packs">
+
+    <!-- Starter -->
+    <div class="pack">
+      <div class="tier"><span class="tname">Starter</span><span class="tag">Storefront</span></div>
+      <p class="blurb">A polished, live-priced catalogue to get your showroom online fast.</p>
+      <div class="price-row">
+        <span class="price num">₹45,000</span><small>one-time</small>
+      </div>
+      <div class="timeline">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Delivery in 3 days
+      </div>
+
+      <div class="feat-title">What's included</div>
+      <ul class="feats">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Live weight-based pricing (gold &amp; silver)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Up to 30 products, manual daily rate entry</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Purity / weight / making + GST breakdown</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Responsive design, light &amp; dark mode</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> WhatsApp / call enquiry buttons</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Firebase hosting, SSL &amp; custom domain</li>
+      </ul>
+
+      <div class="elig-title">Eligibility</div>
+      <div class="elig">
+        <b>Best for</b> a single showroom or a new brand that wants a professional online presence quickly, taking orders over phone / WhatsApp. No online payments required yet.
+      </div>
+
+      <a class="cta outline" href="#contact">Choose Starter</a>
+    </div>
+
+    <!-- Professional -->
+    <div class="pack featured">
+      <span class="ribbon">Recommended</span>
+      <div class="tier"><span class="tname">Professional</span><span class="tag">Live Store</span></div>
+      <p class="blurb">A complete online store with admin control, live rates and payments.</p>
+      <div class="price-row">
+        <span class="price num">₹1,25,000</span><small>one-time</small>
+      </div>
+      <div class="timeline">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Delivery in 10 days
+      </div>
+
+      <div class="feat-title">Everything in Starter, plus</div>
+      <ul class="feats">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Unlimited products &amp; categories</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Admin dashboard for products &amp; rates</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Live bullion rate API — auto refresh</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Cart, checkout &amp; online payments (UPI / Razorpay)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Customer accounts &amp; order history</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> GST invoice generation</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> SEO setup + Google Analytics</li>
+      </ul>
+
+      <div class="elig-title">Eligibility</div>
+      <div class="elig">
+        <b>Best for</b> an established jeweller ready to sell online end-to-end, with a GST registration and a bank / payment-gateway account. Ideal for 100–1,000 SKUs.
+      </div>
+
+      <a class="cta solid" href="#contact">Choose Professional</a>
+    </div>
+
+    <!-- Premium -->
+    <div class="pack">
+      <div class="tier"><span class="tname">Premium</span><span class="tag">Enterprise</span></div>
+      <p class="blurb">Full commerce platform with app, inventory and gold-scheme management.</p>
+      <div class="price-row">
+        <span class="price num">₹2,75,000</span><small>one-time</small>
+      </div>
+      <div class="timeline">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Delivery in 25 days
+      </div>
+
+      <div class="feat-title">Everything in Professional, plus</div>
+      <ul class="feats">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Customer mobile app (Android &amp; iOS)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Inventory management + stock alerts</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Gold savings / instalment scheme module</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Multi-store / multi-branch support</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Role-based staff accounts</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Marketing: coupons, campaigns, abandoned cart</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Advanced analytics dashboard</li>
+      </ul>
+
+      <div class="elig-title">Eligibility</div>
+      <div class="elig">
+        <b>Best for</b> multi-branch jewellers or high-volume brands wanting a branded app, in-house scheme management and integration with existing billing / ERP systems.
+      </div>
+
+      <a class="cta outline" href="#contact">Choose Premium</a>
+    </div>
+
+  </div>
+
+  <!-- Comparison matrix -->
+  <div class="section-head">
+    <span class="eyebrow">Side by side</span>
+    <h2>Feature comparison</h2>
+    <p>A quick view of what changes as you move up the packages.</p>
+  </div>
+
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="center">Starter</th>
+          <th class="center colhi">Professional</th>
+          <th class="center">Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="feat">Live weight-based pricing</td><td class="center yes">✓</td><td class="center yes colhi">✓</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">Number of products</td><td class="center val">Up to 30</td><td class="center val colhi">Unlimited</td><td class="center val">Unlimited</td></tr>
+        <tr><td class="feat">Rate updates</td><td class="center val">Manual</td><td class="center val colhi">Live API</td><td class="center val">Live API</td></tr>
+        <tr><td class="feat">Admin dashboard</td><td class="center no">—</td><td class="center yes colhi">✓</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">Cart &amp; online payments</td><td class="center no">—</td><td class="center yes colhi">✓</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">Customer accounts &amp; orders</td><td class="center no">—</td><td class="center yes colhi">✓</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">GST invoicing</td><td class="center no">—</td><td class="center yes colhi">✓</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">Inventory management</td><td class="center no">—</td><td class="center no colhi">—</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">Mobile app (Android / iOS)</td><td class="center no">—</td><td class="center no colhi">—</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">Gold savings scheme module</td><td class="center no">—</td><td class="center no colhi">—</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">Multi-store support</td><td class="center no">—</td><td class="center no colhi">—</td><td class="center yes">✓</td></tr>
+        <tr><td class="feat">Free support included</td><td class="center val">15 days</td><td class="center val colhi">60 days</td><td class="center val">6 months</td></tr>
+        <tr><td class="feat">Monthly maintenance &amp; bug fixing</td><td class="center val">₹3,000/mo</td><td class="center val colhi">₹3,000/mo</td><td class="center val">₹3,000/mo</td></tr>
+        <tr><td class="feat">Indicative price</td><td class="center val">₹45,000</td><td class="center val colhi">₹1,25,000</td><td class="center val">₹2,75,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Included & notes -->
+  <div class="section-head">
+    <span class="eyebrow">Good to know</span>
+    <h2>Included in every package &amp; terms</h2>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>Included in all packages</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Fully responsive design (mobile, tablet, desktop)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Free SSL certificate &amp; secure Firebase hosting</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Connect your own domain name</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Basic training on how to update the site</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Source code handover on final payment</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Payment &amp; terms</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span><b>60%</b> advance to start, <b>40%</b> on delivery</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.5 8 9 9 5.5-1 9-4 9-9V7z"/></svg> <span>Monthly maintenance &amp; bug fixing at <b>₹3,000 / month</b> (optional, after free support period)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span>Timelines begin after brand assets &amp; content are shared</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M4 20h16"/></svg> <span>Third-party costs (domain, payment gateway, SMS/API) billed at actuals</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> <span>Add-ons &amp; custom features quoted separately</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note" id="contact">
+    <b style="color:var(--muted)">Note —</b> The figures above are indicative estimates prepared for discussion and
+    may be refined once final requirements, product count and integrations are confirmed. Prices are exclusive of
+    18% GST on services. To confirm a package or request a custom scope, reply to this proposal or contact us directly.
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <b>SWARNA</b> — Project estimate &amp; build packages · Indicative pricing in INR · Prepared for client review.
+</footer>
+
+<script>
+  (function () {
+    "use strict";
+    var sun = "M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5 19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5 19 5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z";
+    var moon = "M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z";
+    function currentDark() {
+      var t = document.documentElement.getAttribute("data-theme");
+      if (t) return t === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function paintThemeIcon() {
+      document.getElementById("themeIcon").innerHTML = '<path d="' + (currentDark() ? sun : moon) + '"/>';
+    }
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      document.documentElement.setAttribute("data-theme", currentDark() ? "light" : "dark");
+      paintThemeIcon();
+    });
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintThemeIcon);
+    paintThemeIcon();
+  })();
+</script>
+
+</body>
+</html>
